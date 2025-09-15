@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Журнал посещаемости 2025 | DARZK</title>
+  <style>
+    :root {
+      --primary: #ff3e00;
+      --secondary: #00a8ff;
+      --dark: #1e272e;
+      --light: #f5f6fa;
+      --success: #05c46b;
+      --danger: #ff5e57;
+      --monitor: #ffdd59;
+      --gray: #d2dae2;
+      --shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', 'Segoe UI', sans-serif;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: var(--dark);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      background: var(--light);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    
+    header {
+      background: var(--dark);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    header::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+      transform: rotate(45deg);
+      animation: shine 3s infinite;
+    }
+    
+    @keyframes shine {
+      0% { left: -50%; }
+      100% { left: 150%; }
+    }
+    
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      position: relative;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    
+    h1 span {
+      color: var(--primary);
+    }
+    
+    .settings-btn {
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 10px;
+      border-radius: 50%;
+      transition: background 0.3s;
+    }
+    
+    .settings-btn:hover {
+      background: rgba(255,255,255,0.1);
+    }
+    
+    .controls {
+      background: white;
+      padding: 20px;
+      border-bottom: 2px solid var(--gray);
+    }
+    
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 15px;
+      align-items: end;
+    }
+    
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      min-width: 200px;
+      flex: 1;
+    }
+    
+    label {
+      font-weight: 600;
+      margin-bottom: 5px;
+      font-size: 0.9rem;
+      color: var(--dark);
+    }
+    
+    input, select, button, textarea {
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 2px solid var(--gray);
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+    
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(0, 168, 255, 0.2);
+    }
+    
+    button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255, 62, 0, 0.3);
+    }
+    
+    button.secondary {
+      background: var(--secondary);
+    }
+    
+    button.secondary:hover {
+      box-shadow: 0 5px 15px rgba(0, 168, 255, 0.3);
+    }
+    
+    .delete-btn {
+      background: var(--danger);
+    }
+    
+    .delete-btn:hover {
+      box-shadow: 0 5px 15px rgba(255, 94, 87, 0.3);
+    }
+    
+    .search-box {
+      display: flex;
+      gap: 10px;
+    }
+    
+    .search-box input {
+      flex: 1;
+    }
+    
+    .monitor-btn {
+      background: var(--monitor);
+      color: var(--dark);
+    }
+    
+    .monitor-btn:hover {
+      box-shadow: 0 5px 15px rgba(255, 221, 89, 0.3);
+    }
+    
+    .monitor-btn.active {
+      background: #ffa801;
+    }
+    
+    .month-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      background: white;
+      padding: 10px 20px;
+      border-bottom: 2px solid var(--gray);
+      gap: 5px;
+    }
+    
+    .month-tabs button {
+      padding: 8px 16px;
+      background: var(--light);
+      color: var(--dark);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    
+    .month-tabs button.active {
+      background: var(--primary);
+      color: white;
+    }
+    
+    .journal-container {
+      overflow-x: auto;
+      padding: 20px;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 800px;
+    }
+    
+    th {
+      background: var(--dark);
+      color: white;
+      padding: 10px 5px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      font-weight: 600;
+    }
+    
+    th:first-child {
+      border-top-left-radius: 10px;
+      border-bottom-left-radius: 10px;
+      width: 50px;
+    }
+    
+    th:nth-child(2) {
+      border-top-left-radius: 10px;
+      border-bottom-left-radius: 10px;
+    }
+    
+    th:last-child {
+      border-top-right-radius: 10px;
+      border-bottom-right-radius: 10px;
+    }
+    
+    .day-header {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    
+    .day-number {
+      font-size: 14px;
+      font-weight: bold;
+    }
+    
+    .day-name {
+      font-size: 11px;
+      opacity: 0.9;
+    }
+    
+    .weekend {
+      background: #485460;
+    }
+    
+    td {
+      padding: 12px 5px;
+      text-align: center;
+      border-bottom: 1px solid var(--gray);
+      transition: background 0.2s;
+    }
+    
+    tr:nth-child(even) {
+      background: rgba(210, 218, 226, 0.2);
+    }
+    
+    tr:hover td {
+      background: rgba(0, 168, 255, 0.05);
+    }
+    
+    td:first-child {
+      text-align: center;
+      font-weight: bold;
+      color: #666;
+      background: inherit;
+      box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+      z-index: 1;
+    }
+    
+    td:nth-child(2) {
+      text-align: left;
+      font-weight: 500;
+      padding-left: 15px;
+      position: sticky;
+      left: 50px;
+      background: inherit;
+      box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+      z-index: 1;
+    }
+    
+    .present {
+      background: var(--success);
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    
+    .absent {
+      background: var(--danger);
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    
+    .empty-cell {
+      background: rgba(210, 218, 226, 0.3);
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .empty-cell:hover {
+      background: rgba(0, 168, 255, 0.2);
+    }
+    
+    .monitor {
+      background-color: var(--monitor) !important;
+      font-weight: bold;
+    }
+    
+    .monitor td:first-child,
+    .monitor td:nth-child(2) {
+      background-color: var(--monitor) !important;
+    }
+    
+    .stats {
+      background: white;
+      padding: 20px;
+      border-top: 2px solid var(--gray);
+    }
+    
+    .stats h3 {
+      margin-bottom: 15px;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .stats h3::before {
+      content: "📊";
+    }
+    
+    .stats-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+    
+    .stats-table th {
+      background: var(--secondary);
+    }
+    
+    .stats-table tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .action-buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    
+    .export-btn {
+      background: var(--success);
+    }
+    
+    .export-btn:hover {
+      box-shadow: 0 5px 15px rgba(5, 196, 107, 0.3);
+    }
+    
+    .add-group-btn {
+      background: var(--secondary);
+    }
+    
+    .add-group-btn:hover {
+      box-shadow: 0 5px 15px rgba(0, 168, 255, 0.3);
+    }
+    
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 15px 20px;
+      border-radius: 10px;
+      background: var(--success);
+      color: white;
+      box-shadow: var(--shadow);
+      transform: translateX(150%);
+      transition: transform 0.3s;
+      z-index: 1000;
+    }
+    
+    .notification.show {
+      transform: translateX(0);
+    }
+    
+    .notification.error {
+      background: var(--danger);
+    }
+    
+    /* Модальные окна */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+    }
+    
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .modal {
+      background: white;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+      transform: translateY(20px);
+      transition: transform 0.3s;
+    }
+    
+    .modal-overlay.active .modal {
+      transform: translateY(0);
+    }
+    
+    .modal-header {
+      background: var(--dark);
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top-left-radius: 15px;
+      border-top-right-radius: 15px;
+    }
+    
+    .modal-header h2 {
+      font-size: 1.5rem;
+    }
+    
+    .close-modal {
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+    
+    .close-modal:hover {
+      background: rgba(255,255,255,0.1);
+    }
+    
+    .modal-body {
+      padding: 20px;
+    }
+    
+    .modal-footer {
+      padding: 15px 20px;
+      background: #f9f9f9;
+      border-top: 1px solid var(--gray);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      border-bottom-left-radius: 15px;
+      border-bottom-right-radius: 15px;
+    }
+    
+    .form-group {
+      margin-bottom: 15px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+    }
+    
+    .student-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+    
+    .student-info {
+      background: #f9f9f9;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+    
+    .student-info h3 {
+      margin-bottom: 10px;
+      color: var(--dark);
+      border-bottom: 1px solid var(--gray);
+      padding-bottom: 5px;
+    }
+    
+    .info-row {
+      display: flex;
+      margin-bottom: 8px;
+    }
+    
+    .info-label {
+      font-weight: 600;
+      min-width: 120px;
+    }
+    
+    .settings-options {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    
+    .settings-group {
+      background: #f9f9f9;
+      padding: 15px;
+      border-radius: 10px;
+    }
+    
+    .settings-group h3 {
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+    
+    .settings-option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .settings-option:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    
+    .settings-option label {
+      margin-bottom: 0;
+    }
+    
+    .settings-option select {
+      width: auto;
+      min-width: 120px;
+    }
+    
+    .student-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    
+    .view-student-btn {
+      background: var(--secondary);
+      padding: 8px 12px;
+      font-size: 0.9rem;
+    }
+    
+    @media (max-width: 768px) {
+      .control-row {
+        flex-direction: column;
+      }
+      
+      .action-buttons {
+        flex-direction: column;
+      }
+      
+      .action-buttons button {
+        width: 100%;
+      }
+      
+      h1 {
+        font-size: 1.8rem;
+      }
+      
+      input, select, button {
+        padding: 10px 12px;
+      }
+      
+      .day-number {
+        font-size: 12px;
+      }
+      
+      .day-name {
+        font-size: 10px;
+      }
+      
+      td:first-child {
+        width: 40px;
+      }
+      
+      td:nth-child(2) {
+        left: 40px;
+      }
+      
+      .student-details {
+        grid-template-columns: 1fr;
+      }
+      
+      .modal {
+        width: 95%;
+        margin: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Журнал посещаемости <span>2025</span></h1>
+        <p>Innovative Technical College</p>
+      </div>
+      <button class="settings-btn" onclick="openSettings()">⚙️</button>
+    </header>
+    
+    <div class="controls">
+      <!-- Первая строка: Группа -->
+      <div class="control-row">
+        <div class="control-group">
+          <label for="groupName">Название группы</label>
+          <input type="text" id="groupName" placeholder="Введите название группы">
+        </div>
+        <button onclick="addGroup()" class="add-group-btn">➕ Добавить группу</button>
+        
+        <div class="control-group">
+          <label for="groupSelect">Выберите группу</label>
+          <select id="groupSelect" onchange="renderJournal()"></select>
+        </div>
+      </div>
+      
+      <!-- Вторая строка: Студент -->
+      <div class="control-row">
+        <div class="control-group">
+          <label for="studentName">Имя студента</label>
+          <input type="text" id="studentName" placeholder="Введите имя студента" onkeyup="if(event.key==='Enter')addStudent()">
+        </div>
+        <button onclick="addStudent()" class="secondary">➕ Добавить студента</button>
+        <button onclick="deleteStudent()" class="delete-btn">🗑️ Удалить студента</button>
+        
+        <div class="control-group">
+          <label for="searchStudent">Поиск студента</label>
+          <input type="text" id="searchStudent" placeholder="Поиск по имени" onkeyup="searchStudents()">
+        </div>
+        <button onclick="clearSearch()" class="secondary">❌ Очистить поиск</button>
+      </div>
+      
+      <!-- Третья строка: Дополнительные функции -->
+      <div class="control-row">
+        <button onclick="toggleMonitorMode()" id="monitorModeBtn" class="monitor-btn">⭐ Режим назначения старост</button>
+        <button onclick="exportCSV()" class="export-btn">📥 Экспорт в CSV</button>
+      </div>
+    </div>
+    
+    <div class="month-tabs" id="monthTabs"></div>
+    
+    <div class="journal-container" id="journalContainer">
+      <p style="text-align: center; padding: 40px; color: #888;">Выберите группу для отображения журнала</p>
+    </div>
+    
+    <div class="stats">
+      <h3>Статистика посещаемости</h3>
+      <div id="statsContent">
+        <p style="text-align: center; color: #888;">Данные появятся после выбора группы</p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Модальное окно настроек -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Настройки приложения</h2>
+        <button class="close-modal" onclick="closeModal('settingsModal')">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-options">
+          <div class="settings-group">
+            <h3>Внешний вид</h3>
+            <div class="settings-option">
+              <label for="themeSelect">Цветовая тема:</label>
+              <select id="themeSelect">
+                <option value="default">Стандартная</option>
+                <option value="dark">Тёмная</option>
+                <option value="light">Светлая</option>
+              </select>
+            </div>
+            <div class="settings-option">
+              <label for="languageSelect">Язык интерфейса:</label>
+              <select id="languageSelect">
+                <option value="ru">Русский</option>
+                <option value="en">English</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="settings-group">
+            <h3>Поведение приложения</h3>
+            <div class="settings-option">
+              <label for="autoSave">Автосохранение:</label>
+              <select id="autoSave">
+                <option value="true">Включено</option>
+                <option value="false">Выключено</option>
+              </select>
+            </div>
+            <div class="settings-option">
+              <label for="notifications">Уведомления:</label>
+              <select id="notifications">
+                <option value="true">Включены</option>
+                <option value="false">Выключены</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="settings-group">
+            <h3>Управление данными</h3>
+            <div class="settings-option">
+              <button onclick="exportAllData()" class="secondary">Экспорт всех данных</button>
+            </div>
+            <div class="settings-option">
+              <button onclick="importData()" class="secondary">Импорт данных</button>
+            </div>
+            <div class="settings-option">
+              <button onclick="clearAllData()" class="delete-btn">Очистить все данные</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button onclick="saveSettings()" class="secondary">Сохранить настройки</button>
+        <button onclick="closeModal('settingsModal')">Закрыть</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Модальное окно данных студента -->
+  <div class="modal-overlay" id="studentModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Данные студента</h2>
+        <button class="close-modal" onclick="closeModal('studentModal')">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="studentDetails">
+          <p style="text-align: center; color: #888;">Загрузка данных...</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button onclick="closeModal('studentModal')">Закрыть</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Скрытый input для импорта данных -->
+  <input type="file" id="importFile" accept=".json" style="display: none;">
+  
+  <div class="notification" id="notification"></div>
+
+  <script>
+    // Основные переменные
+    const groups = JSON.parse(localStorage.getItem("groups")) || {};
+    const appSettings = JSON.parse(localStorage.getItem("appSettings")) || {
+      theme: "default",
+      language: "ru",
+      autoSave: true,
+      notifications: true
+    };
+    const months = [
+      "Январь", "Февраль", "Март", "Апрель", "Май", "Июнь",
+      "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"
+    ];
+    const daysOfWeek = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
+    let currentMonth = new Date().getMonth();
+    let monitorMode = false;
+    let searchQuery = '';
+    let currentStudent = null;
+    
+    // Получить день недели для конкретной даты
+    function getDayOfWeek(year, month, day) {
+      const date = new Date(year, month, day);
+      return daysOfWeek[date.getDay()];
+    }
+    
+    // Проверить, является ли день выходным
+    function isWeekend(year, month, day) {
+      const date = new Date(year, month, day);
+      return date.getDay() === 0 || date.getDay() === 6;
+    }
+    
+    // Уведомления
+    function showNotification(message, isError = false) {
+      if (!appSettings.notifications) return;
+      
+      const notification = document.getElementById("notification");
+      notification.textContent = message;
+      notification.classList.add("show");
+      if (isError) notification.classList.add("error");
+      
+      setTimeout(() => {
+        notification.classList.remove("show");
+        notification.classList.remove("error");
+      }, 3000);
+    }
+    
+    // Сохранение данных
+    function saveData() {
+      if (appSettings.autoSave) {
+        localStorage.setItem("groups", JSON.stringify(groups));
+      }
+    }
+    
+    // Сохранение настроек
+    function saveSettings() {
+      appSettings.theme = document.getElementById("themeSelect").value;
+      appSettings.language = document.getElementById("languageSelect").value;
+      appSettings.autoSave = document.getElementById("autoSave").value === "true";
+      appSettings.notifications = document.getElementById("notifications").value === "true";
+      
+      localStorage.setItem("appSettings", JSON.stringify(appSettings));
+      applySettings();
+      closeModal('settingsModal');
+      showNotification("Настройки сохранены");
+    }
+    
+    // Применение настроек
+    function applySettings() {
+      document.body.className = appSettings.theme;
+    }
+    
+    // Открытие модального окна
+    function openModal(id) {
+      document.getElementById(id).classList.add("active");
+    }
+    
+    // Закрытие модального окна
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("active");
+    }
+    
+    // Открытие настроек
+    function openSettings() {
+      // Заполняем текущие настройки
+      document.getElementById("themeSelect").value = appSettings.theme;
+      document.getElementById("languageSelect").value = appSettings.language;
+      document.getElementById("autoSave").value = appSettings.autoSave.toString();
+      document.getElementById("notifications").value = appSettings.notifications.toString();
+      
+      openModal('settingsModal');
+    }
+    
+    // Добавление группы
+    function addGroup() {
+      const name = document.getElementById("groupName").value.trim();
+      if (!name) return showNotification("Введите название группы", true);
+      if (groups[name]) return showNotification("Такая группа уже существует", true);
+      
+      groups[name] = { students: [], monitors: [] };
+      updateGroupSelect();
+      saveData();
+      document.getElementById("groupName").value = "";
+      showNotification(`Группа "${name}" успешно добавлена`);
+    }
+    
+    // Добавление студента
+    function addStudent() {
+      const groupName = document.getElementById("groupSelect").value;
+      const studentName = document.getElementById("studentName").value.trim();
+      
+      if (!groupName) return showNotification("Сначала выберите группу", true);
+      if (!studentName) return showNotification("Введите имя студента", true);
+      
+      // Автоматически присваиваем номер (порядковый номер + 1)
+      const nextNumber = groups[groupName].students.length + 1;
+      
+      groups[groupName].students.push({ 
+        name: studentName, 
+        number: nextNumber,
+        attendance: {},
+        details: {
+          phone: "",
+          email: "",
+          birthDate: "",
+          address: "",
+          notes: ""
+        }
+      });
+      
+      renderJournal();
+      saveData();
+      document.getElementById("studentName").value = "";
+      showNotification(`Студент "${studentName}" добавлен в группу "${groupName}" под номером ${nextNumber}`);
+    }
+    
+    // Удаление студента
+    function deleteStudent() {
+      const groupName = document.getElementById("groupSelect").value;
+      const studentName = document.getElementById("studentName").value.trim();
+      
+      if (!groupName) return showNotification("Сначала выберите группу", true);
+      if (!studentName) return showNotification("Введите имя студента для удаления", true);
+      
+      const group = groups[groupName];
+      const studentIndex = group.students.findIndex(student => 
+        student.name.toLowerCase() === studentName.toLowerCase()
+      );
+      
+      if (studentIndex === -1) {
+        return showNotification(`Студент "${studentName}" не найден в группе "${groupName}"`, true);
+      }
+      
+      // Удаляем студента
+      const deletedStudent = group.students.splice(studentIndex, 1)[0];
+      
+      // Удаляем из старост, если был старостой
+      const monitorIndex = group.monitors.indexOf(deletedStudent.name);
+      if (monitorIndex !== -1) {
+        group.monitors.splice(monitorIndex, 1);
+      }
+      
+      // Перенумеровываем оставшихся студентов
+      group.students.forEach((student, index) => {
+        student.number = index + 1;
+      });
+      
+      renderJournal();
+      saveData();
+      document.getElementById("studentName").value = "";
+      showNotification(`Студент "${studentName}" удален из группы "${groupName}"`);
+    }
+    
+    // Обновление выбора групп
+    function updateGroupSelect() {
+      const select = document.getElementById("groupSelect");
+      const currentValue = select.value;
+      select.innerHTML = "";
+      
+      for (const groupName in groups) {
+        const option = document.createElement("option");
+        option.value = groupName;
+        option.textContent = groupName;
+        select.appendChild(option);
+      }
+      
+      if (currentValue && groups[currentValue]) {
+        select.value = currentValue;
+      }
+      
+      renderJournal();
+    }
+    
+    // Переключение посещаемости
+    function toggleAttendance(group, studentIndex, day) {
+      if (monitorMode) {
+        toggleMonitor(group, studentIndex);
+        return;
+      }
+      
+      const student = groups[group].students[studentIndex];
+      const monthKey = currentMonth;
+      
+      if (!student.attendance[monthKey]) {
+        student.attendance[monthKey] = {};
+      }
+      
+      if (student.attendance[monthKey][day] === "present") {
+        student.attendance[monthKey][day] = "absent";
+      } else if (student.attendance[monthKey][day] === "absent") {
+        delete student.attendance[monthKey][day];
+      } else {
+        student.attendance[monthKey][day] = "present";
+      }
+      
+      renderJournal();
+      saveData();
+    }
+    
+    // Назначение/снятие старосты
+    function toggleMonitor(group, studentIndex) {
+      const student = groups[group].students[studentIndex];
+      const monitorIndex = groups[group].monitors.indexOf(student.name);
+      
+      if (monitorIndex === -1) {
+        groups[group].monitors.push(student.name);
+        showNotification(`Студент "${student.name}" назначен старостой`);
+      } else {
+        groups[group].monitors.splice(monitorIndex, 1);
+        showNotification(`Студент "${student.name}" больше не староста`);
+      }
+      
+      renderJournal();
+      saveData();
+    }
+    
+    // Просмотр данных студента
+    function viewStudent(group, studentIndex) {
+      const student = groups[group].students[studentIndex];
+      currentStudent = { group, index: studentIndex };
+      
+      const details = student.details || {};
+      
+      let html = `
+        <div class="student-info">
+          <h3>Основная информация</h3>
+          <div class="info-row">
+            <div class="info-label">Имя:</div>
+            <div>${student.name}</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">Номер в списке:</div>
+            <div>${student.number}</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">Статус:</div>
+            <div>${groups[group].monitors.includes(student.name) ? '⭐ Староста' : 'Студент'}</div>
+          </div>
+        </div>
+        
+        <div class="student-details">
+          <div class="student-info">
+            <h3>Контактная информация</h3>
+            <div class="info-row">
+              <div class="info-label">Телефон:</div>
+              <div>${details.phone || 'не указан'}</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">Email:</div>
+              <div>${details.email || 'не указан'}</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">Адрес:</div>
+              <div>${details.address || 'не указан'}</div>
+            </div>
+          </div>
+          
+          <div class="student-info">
+            <h3>Дополнительная информация</h3>
+            <div class="info-row">
+              <div class="info-label">Дата рождения:</div>
+              <div>${details.birthDate || 'не указана'}</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">Заметки:</div>
+              <div>${details.notes || 'нет'}</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="student-actions">
+          <button onclick="editStudent()" class="secondary">✏️ Редактировать данные</button>
+        </div>
+      `;
+      
+      document.getElementById('studentDetails').innerHTML = html;
+      openModal('studentModal');
+    }
+    
+    // Редактирование данных студента
+    function editStudent() {
+      if (!currentStudent) return;
+      
+      const { group, index } = currentStudent;
+      const student = groups[group].students[index];
+      const details = student.details || {};
+      
+      let html = `
+        <div class="form-group">
+          <label for="editName">Имя студента</label>
+          <input type="text" id="editName" value="${student.name}">
+        </div>
+        
+        <div class="student-details">
+          <div class="form-group">
+            <label for="editPhone">Телефон</label>
+            <input type="text" id="editPhone" value="${details.phone || ''}" placeholder="+7 (XXX) XXX-XX-XX">
+          </div>
+          
+          <div class="form-group">
+            <label for="editEmail">Email</label>
+            <input type="email" id="editEmail" value="${details.email || ''}" placeholder="email@example.com">
+          </div>
+        </div>
+        
+        <div class="student-details">
+          <div class="form-group">
+            <label for="editBirthDate">Дата рождения</label>
+            <input type="date" id="editBirthDate" value="${details.birthDate || ''}">
+          </div>
+          
+          <div class="form-group">
+            <label for="editAddress">Адрес</label>
+            <input type="text" id="editAddress" value="${details.address || ''}" placeholder="Город, улица, дом">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="editNotes">Заметки</label>
+          <textarea id="editNotes" rows="3" placeholder="Дополнительная информация о студенте">${details.notes || ''}</textarea>
+        </div>
+        
+        <div class="student-actions">
+          <button onclick="saveStudentData()" class="secondary">💾 Сохранить</button>
+          <button onclick="viewStudent('${group}', ${index})">❌ Отмена</button>
+        </div>
+      `;
+      
+      document.getElementById('studentDetails').innerHTML = html;
+    }
+    
+    // Сохранение данных студента
+    function saveStudentData() {
+      if (!currentStudent) return;
+      
+      const { group, index } = currentStudent;
+      const student = groups[group].students[index];
+      
+      // Обновляем данные
+      student.name = document.getElementById('editName').value.trim();
+      student.details = {
+        phone: document.getElementById('editPhone').value.trim(),
+        email: document.getElementById('editEmail').value.trim(),
+        birthDate: document.getElementById('editBirthDate').value.trim(),
+        address: document.getElementById('editAddress').value.trim(),
+        notes: document.getElementById('editNotes').value.trim()
+      };
+      
+      // Если студент был старостой, обновляем имя в списке старост
+      const monitorIndex = groups[group].monitors.indexOf(student.name);
+      if (monitorIndex !== -1) {
+        groups[group].monitors[monitorIndex] = student.name;
+      }
+      
+      saveData();
+      viewStudent(group, index);
+      renderJournal();
+      showNotification("Данные студента обновлены");
+    }
+    
+    // Переключение режима назначения старост
+    function toggleMonitorMode() {
+      monitorMode = !monitorMode;
+      const btn = document.getElementById("monitorModeBtn");
+      
+      if (monitorMode) {
+        btn.classList.add("active");
+        btn.textContent = "✅ Режим назначения старост (активен)";
+        showNotification("Режим назначения старост активирован. Кликайте по студентам, чтобы назначить их старостами.");
+      } else {
+        btn.classList.remove("active");
+        btn.textContent = "⭐ Режим назначения старост";
+        showNotification("Режим назначения старост деактивирован.");
+      }
+    }
+    
+    // Поиск студентов
+    function searchStudents() {
+      searchQuery = document.getElementById("searchStudent").value.toLowerCase().trim();
+      renderJournal();
+    }
+    
+    // Очистка поиска
+    function clearSearch() {
+      document.getElementById("searchStudent").value = "";
+      searchQuery = "";
+      renderJournal();
+      showNotification("Поиск очищен");
+    }
+    
+    // Отрисовка журнала
+    function renderJournal() {
+      const container = document.getElementById("journalContainer");
+      const groupName = document.getElementById("groupSelect").value;
+      
+      if (!groupName || !groups[groupName] || groups[groupName].students.length === 0) {
+        container.innerHTML = "<p style='text-align: center; padding: 40px; color: #888;'>Выберите группу с студентами для отображения журнала</p>";
+        renderStats();
+        return;
+      }
+      
+      const students = groups[groupName].students;
+      const monitors = groups[groupName].monitors || [];
+      const daysInMonth = new Date(2025, currentMonth + 1, 0).getDate();
+      
+      let tableHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Студент ${monitors.length > 0 ? '<span style="font-size: 0.8em; color: #ffdd59;">(⭐ - староста)</span>' : ''}</th>
+      `;
+      
+      // Заголовки с днями месяца и днями недели
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dayOfWeek = getDayOfWeek(2025, currentMonth, day);
+        const isWeekendDay = isWeekend(2025, currentMonth, day);
+        const weekendClass = isWeekendDay ? "weekend" : "";
+        
+        tableHTML += `
+          <th class="${weekendClass}">
+            <div class="day-header">
+              <div class="day-number">${day}</div>
+              <div class="day-name">${dayOfWeek}</div>
+            </div>
+          </th>
+        `;
+      }
+      
+      tableHTML += `</tr></thead><tbody>`;
+      
+      // Строки с студентами
+      students.forEach((student, studentIndex) => {
+        // Пропускаем студента, если он не соответствует поисковому запросу
+        if (searchQuery && !student.name.toLowerCase().includes(searchQuery)) {
+          return;
+        }
+        
+        const isMonitor = monitors.includes(student.name);
+        const rowClass = isMonitor ? "monitor" : "";
+        
+        tableHTML += `<tr class="${rowClass}" data-name="${student.name.toLowerCase()}">`;
+        tableHTML += `<td>${student.number}</td>`;
+        tableHTML += `<td>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span>${student.name} ${isMonitor ? '⭐' : ''}</span>
+            <button class="view-student-btn" onclick="viewStudent('${groupName}', ${studentIndex})">👁️ Просмотр</button>
+          </div>
+        </td>`;
+        
+        for (let day = 1; day <= daysInMonth; day++) {
+          const status = student.attendance?.[currentMonth]?.[day] || "";
+          const statusClass = status ? status : "empty-cell";
+          
+          tableHTML += `
+            <td class="${statusClass}" 
+                onclick="toggleAttendance('${groupName}', ${studentIndex}, ${day})">
+              ${status === "present" ? "✓" : status === "absent" ? "✗" : ""}
+            </td>
+          `;
+        }
+        
+        tableHTML += `</tr>`;
+      });
+      
+      tableHTML += `</tbody></table>`;
+      
+      // Если поиск не дал результатов
+      if (tableHTML.indexOf('<tr class=') === -1) {
+        tableHTML += `<tr><td colspan="${daysInMonth + 2}" style="text-align: center; padding: 20px; color: #888;">Студенты не найдены</td></tr>`;
+      }
+      
+      container.innerHTML = tableHTML;
+      renderStats();
+    }
+    
+    // Отрисовка вкладок месяцев
+    function renderMonthTabs() {
+      const tabsContainer = document.getElementById("monthTabs");
+      tabsContainer.innerHTML = "";
+      
+      months.forEach((month, index) => {
+        const button = document.createElement("button");
+        button.textContent = month;
+        
+        if (index === currentMonth) {
+          button.classList.add("active");
+        }
+        
+        button.addEventListener("click", () => {
+          currentMonth = index;
+          renderJournal();
+          renderMonthTabs();
+        });
+        
+        tabsContainer.appendChild(button);
+      });
+    }
+    
+    // Отрисовка статистики
+    function renderStats() {
+      const statsContainer = document.getElementById("statsContent");
+      const groupName = document.getElementById("groupSelect").value;
+      
+      if (!groupName || !groups[groupName] || groups[groupName].students.length === 0) {
+        statsContainer.innerHTML = "<p style='text-align: center; color: #888;'>Данные появятся после выбора группы с студентами</p>";
+        return;
+      }
+      
+      const students = groups[groupName].students;
+      const monitors = groups[groupName].monitors || [];
+      let statsHTML = `
+        <table class="stats-table">
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Студент</th>
+              <th>✔️ Присутствий</th>
+              <th>❌ Отсутствий</th>
+              <th>📊 Посещаемость</th>
+              <th>Статус</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+      
+      students.forEach(student => {
+        // Пропускаем студента, если он не соответствует поисковому запросу
+        if (searchQuery && !student.name.toLowerCase().includes(searchQuery)) {
+          return;
+        }
+        
+        let presentCount = 0;
+        let absentCount = 0;
+        const records = student.attendance?.[currentMonth] || {};
+        const isMonitor = monitors.includes(student.name);
+        
+        for (const day in records) {
+          if (records[day] === "present") presentCount++;
+          if (records[day] === "absent") absentCount++;
+        }
+        
+        const total = presentCount + absentCount;
+        const attendancePercentage = total > 0 ? Math.round((presentCount / total) * 100) : 0;
+        
+        statsHTML += `
+          <tr class="${isMonitor ? 'monitor' : ''}">
+            <td>${student.number}</td>
+            <td>${student.name}</td>
+            <td>${presentCount}</td>
+            <td>${absentCount}</td>
+            <td>${attendancePercentage}%</td>
+            <td>${isMonitor ? '⭐ Староста' : 'Студент'}</td>
+          </tr>
+        `;
+      });
+      
+      statsHTML += `</tbody></table>`;
+      statsContainer.innerHTML = statsHTML;
+    }
+    
+    // Экспорт в CSV
+    function exportCSV() {
+      const groupName = document.getElementById("groupSelect").value;
+      
+      if (!groupName || !groups[groupName]) {
+        showNotification("Сначала выберите группу", true);
+        return;
+      }
+      
+      const students = groups[groupName].students;
+      const monitors = groups[groupName].monitors || [];
+      const daysInMonth = new Date(2025, currentMonth + 1, 0).getDate();
+      const monthName = months[currentMonth];
+      
+      let csvContent = "№;Студент;Статус;";
+      
+      // Добавляем заголовки с днями
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dayOfWeek = getDayOfWeek(2025, currentMonth, day);
+        csvContent += `${day} (${dayOfWeek});`;
+      }
+      
+      csvContent += "Присутствий;Отсутствий;Посещаемость%\n";
+      
+      // Добавляем данные студентов
+      students.forEach(student => {
+        let presentCount = 0;
+        let absentCount = 0;
+        const isMonitor = monitors.includes(student.name);
+        
+        csvContent += `${student.number};${student.name};${isMonitor ? "Староста" : "Студент"};`;
+        
+        for (let day = 1; day <= daysInMonth; day++) {
+          const status = student.attendance?.[currentMonth]?.[day] || "";
+          csvContent += `${status === "present" ? "✓" : status === "absent" ? "✗" : ""};`;
+          
+          if (status === "present") presentCount++;
+          if (status === "absent") absentCount++;
+        }
+        
+        const total = presentCount + absentCount;
+        const attendancePercentage = total > 0 ? Math.round((presentCount / total) * 100) : 0;
+        
+        csvContent += `${presentCount};${absentCount};${attendancePercentage}\n`;
+      });
+      
+      // Создаем и скачиваем файл
+      const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      
+      link.setAttribute("href", url);
+      link.setAttribute("download", `Посещаемость_${groupName}_${monthName}_2025.csv`);
+      link.style.visibility = "hidden";
+      
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      
+      showNotification(`Данные экспортированы в CSV для группы "${groupName}"`);
+    }
+    
+    // Экспорт всех данных
+    function exportAllData() {
+      const data = {
+        groups: groups,
+        settings: appSettings,
+        exportDate: new Date().toISOString()
+      };
+      
+      const dataStr = JSON.stringify(data, null, 2);
+      const blob = new Blob([dataStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      
+      link.setAttribute("href", url);
+      link.setAttribute("download", `journal_backup_${new Date().toISOString().slice(0, 10)}.json`);
+      link.style.visibility = "hidden";
+      
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      
+      showNotification("Все данные экспортированы");
+    }
+    
+    // Импорт данных
+    function importData() {
+      document.getElementById('importFile').click();
+    }
+    
+    // Обработка импорта данных
+    document.getElementById('importFile').addEventListener('change', function(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          
+          if (data.groups) {
+            // Сохраняем группы
+            for (const groupName in data.groups) {
+              groups[groupName] = data.groups[groupName];
+            }
+          }
+          
+          if (data.settings) {
+            // Сохраняем настройки
+            for (const key in data.settings) {
+              appSettings[key] = data.settings[key];
+            }
+            localStorage.setItem("appSettings", JSON.stringify(appSettings));
+            applySettings();
+          }
+          
+          saveData();
+          updateGroupSelect();
+          showNotification("Данные успешно импортированы");
+        } catch (error) {
+          showNotification("Ошибка при импорте данных", true);
+          console.error(error);
+        }
+      };
+      
+      reader.readAsText(file);
+      // Сбрасываем значение input, чтобы можно было загрузить тот же файл снова
+      event.target.value = '';
+    });
+    
+    // Очистка всех данных
+    function clearAllData() {
+      if (confirm("Вы уверены, что хотите удалить все данные? Это действие нельзя отменить.")) {
+        localStorage.removeItem("groups");
+        localStorage.removeItem("appSettings");
+        
+        // Очищаем текущие данные
+        for (const groupName in groups) {
+          delete groups[groupName];
+        }
+        
+        // Сбрасываем настройки по умолчанию
+        Object.assign(appSettings, {
+          theme: "default",
+          language: "ru",
+          autoSave: true,
+          notifications: true
+        });
+        
+        updateGroupSelect();
+        applySettings();
+        showNotification("Все данные очищены");
+      }
+    }
+    
+    // Инициализация при загрузке
+    function init() {
+      updateGroupSelect();
+      renderMonthTabs();
+      renderJournal();
+      applySettings();
+      
+      // Обработка импорта данных
+      document.getElementById('importFile').addEventListener('change', function(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          try {
+            const data = JSON.parse(e.target.result);
+            
+            if (data.groups) {
+              // Сохраняем группы
+              for (const groupName in data.groups) {
+                groups[groupName] = data.groups[groupName];
+              }
+            }
+            
+            if (data.settings) {
+              // Сохраняем настройки
+              for (const key in data.settings) {
+                appSettings[key] = data.settings[key];
+              }
+              localStorage.setItem("appSettings", JSON.stringify(appSettings));
+              applySettings();
+            }
+            
+            saveData();
+            updateGroupSelect();
+            showNotification("Данные успешно импортированы");
+          } catch (error) {
+            showNotification("Ошибка при импорте данных", true);
+            console.error(error);
+          }
+        };
+        
+        reader.readAsText(file);
+      });
+    }
+    
+    // Запуск инициализации при загрузке страницы
+    window.onload = init;
+  </script>
+</body>
+</html>
